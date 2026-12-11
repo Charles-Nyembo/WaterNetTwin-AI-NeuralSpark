@@ -1,7 +1,9 @@
 """Initialisation du registre réseau / actifs / capteurs à partir du modèle WNTR."""
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -15,17 +17,8 @@ log = logging.getLogger("network")
 DEFAULT_FIELD = {"active_leaks": [], "pump_failures": [], "valve_faults": [], "sensor_faults": []}
 DEFAULT_CONFIG = {"closed_links": [], "prv_offset_m": 0.0, "pu2_disabled": False}
 
-TEMPLATES = [
-    {"name": "Journée normale", "scenario_type": "normal", "seed": 1001},
-    {"name": "Petite fuite (1,5 L/s) zone B", "scenario_type": "leak", "seed": 1002, "pipe_id": "PB13", "leak_lps": 1.5, "start_h": 6},
-    {"name": "Fuite moyenne (4 L/s) zone B", "scenario_type": "leak", "seed": 1003, "pipe_id": "PB13", "leak_lps": 4.0, "start_h": 6},
-    {"name": "Fuite importante (10 L/s) zone C", "scenario_type": "leak", "seed": 1004, "pipe_id": "PC10", "leak_lps": 10.0, "start_h": 8},
-    {"name": "Fuite moyenne (4 L/s) périphérie D", "scenario_type": "leak", "seed": 1005, "pipe_id": "PD04", "leak_lps": 4.0, "start_h": 5},
-    {"name": "Panne de la pompe PU1", "scenario_type": "pump_failure", "seed": 1006, "asset_id": "PU1", "start_h": 9},
-    {"name": "PRV V-D1 bloqué ouvert", "scenario_type": "valve_malfunction", "seed": 1007, "asset_id": "V-D1", "mode": "stuck_open", "start_h": 7},
-    {"name": "Vanne V-BC bloquée fermée", "scenario_type": "valve_malfunction", "seed": 1008, "asset_id": "V-BC", "mode": "stuck_closed", "start_h": 7},
-    {"name": "Capteur S-P-JB05 biaisé", "scenario_type": "sensor_fault", "seed": 1009, "sensor_id": "S-P-JB05", "mode": "bias", "magnitude": 3.0, "start_h": 10},
-]
+CATALOG = Path(__file__).resolve().parents[3] / "simulation" / "scenarios" / "catalog.json"
+TEMPLATES = json.loads(CATALOG.read_text())["scenarios"]
 
 
 def seed_network(db: Session):
