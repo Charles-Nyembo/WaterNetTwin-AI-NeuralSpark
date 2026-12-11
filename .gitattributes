@@ -1,0 +1,7 @@
+# Fins de ligne LF dans le dépôt (évite les problèmes de scripts/Dockerfiles sous Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.npz binary
+*.joblib binary
+*.inp text eol=lf

@@ -67,13 +67,16 @@ Nous n'utilisons pas de MQTT : le flux de capteurs est simulé en lot (une journ
 ## 4. Installation et lancement
 
 ### Option A — Docker (recommandée)
+
+Le guide pas à pas (installation de Docker sous Windows/Linux/macOS, vérifications, dépannage) est dans [docs/docker.md](docs/docker.md).
+
 ```bash
 cp .env.example .env          # facultatif
 docker compose up --build     # premier lancement : environ 3-5 min de construction
 ```
 - Interface : http://localhost:8080
 - API et Swagger : http://localhost:8000/docs
-- PostgreSQL : `localhost:5432` (wnt/wnt). Le schéma est créé à l'initialisation par `database/schema.sql`. Le backend peuple ensuite le réseau, les capteurs et les modèles de scénarios au premier démarrage.
+- PostgreSQL : `localhost:5433` (wnt/wnt ; port 5433 sur la machine pour ne pas gêner un PostgreSQL local). Le schéma est créé à l'initialisation par `database/schema.sql`. Le backend peuple ensuite le réseau, les capteurs et les modèles de scénarios au premier démarrage.
 
 Les modèles entraînés sont versionnés dans `ai/models/`, il n'y a donc pas d'entraînement au démarrage. Pour les régénérer dans le conteneur :
 ```bash

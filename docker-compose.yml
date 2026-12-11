@@ -1,6 +1,11 @@
+# WaterNetTwin-AI : base PostgreSQL + API FastAPI + interface React servie par nginx
+# Lancement : docker compose up -d --build   (voir docs/docker.md)
+name: waternettwin
+
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-wnt}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wnt}
@@ -14,10 +19,11 @@ services:
       timeout: 3s
       retries: 20
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DB_PORT:-5433}:5432"   # 5433 côté machine pour ne pas gêner un PostgreSQL local
 
   backend:
     image: waternettwin-ai-backend
+    restart: unless-stopped
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -34,6 +40,7 @@ services:
 
   frontend:
     image: waternettwin-ai-frontend
+    restart: unless-stopped
     build: ./frontend
     depends_on:
       backend:
