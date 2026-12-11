@@ -250,77 +250,78 @@
  "maintenance": {
   "data_origin": "SYNTHÉTIQUE (loi génératrice documentée dans ai/maintenance/risk.py)",
   "horizon_years": 1,
-  "split": "temporel : train 2006-2019, val 2020-2022, test 2023-2025",
+  "replicas": 12,
+  "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-11 / 2023-2025",
   "n_pipe_years": {
-   "train": 645,
-   "val": 159,
-   "test": 159
+   "train": 6450,
+   "val": 1590,
+   "test": 318
   },
-  "break_rate_train": 0.14263565891472868,
+  "break_rate_train": 0.05116279069767442,
   "models": {
    "logistic_regression": {
     "validation": {
-     "precision": 0.8333333333333334,
-     "recall": 0.8064516129032258,
-     "f1": 0.819672131147541,
-     "threshold": 0.866466673540955,
-     "positives": 31,
-     "n": 159,
-     "roc_auc": 0.952116935483871
+     "precision": 0.21367521367521367,
+     "recall": 0.3246753246753247,
+     "f1": 0.25773195876288657,
+     "threshold": 0.1877302897457077,
+     "positives": 77,
+     "n": 1590,
+     "roc_auc": 0.8223534561935091
     },
     "test": {
-     "precision": 0.8787878787878788,
-     "recall": 0.725,
-     "f1": 0.7945205479452054,
-     "threshold": 0.866466673540955,
-     "positives": 40,
-     "n": 159,
-     "roc_auc": 0.9174369747899159
+     "precision": 0.3333333333333333,
+     "recall": 0.7368421052631579,
+     "f1": 0.45901639344262296,
+     "threshold": 0.1877302897457077,
+     "positives": 19,
+     "n": 318,
+     "roc_auc": 0.87158950888928
     }
    },
    "random_forest": {
     "validation": {
-     "precision": 0.8666666666666667,
-     "recall": 0.8387096774193549,
-     "f1": 0.8524590163934426,
-     "threshold": 0.8042876197475496,
-     "positives": 31,
-     "n": 159,
-     "roc_auc": 0.9552671370967741
+     "precision": 0.3,
+     "recall": 0.3116883116883117,
+     "f1": 0.3057324840764331,
+     "threshold": 0.2088972219968373,
+     "positives": 77,
+     "n": 1590,
+     "roc_auc": 0.7991304795666989
     },
     "test": {
-     "precision": 0.8787878787878788,
-     "recall": 0.725,
-     "f1": 0.7945205479452054,
-     "threshold": 0.8042876197475496,
-     "positives": 40,
-     "n": 159,
-     "roc_auc": 0.9135504201680672
+     "precision": 0.5,
+     "recall": 0.5263157894736842,
+     "f1": 0.5128205128205128,
+     "threshold": 0.2088972219968373,
+     "positives": 19,
+     "n": 318,
+     "roc_auc": 0.8494103150853722
     }
    },
    "xgboost": {
     "validation": {
-     "precision": 0.8,
-     "recall": 0.7741935483870968,
-     "f1": 0.7868852459016393,
-     "threshold": 0.5773608511891855,
-     "positives": 31,
-     "n": 159,
-     "roc_auc": 0.9450604838709677
+     "precision": 0.14625850340136054,
+     "recall": 0.5584415584415584,
+     "f1": 0.23180592991913745,
+     "threshold": 0.12810949418565312,
+     "positives": 77,
+     "n": 1590,
+     "roc_auc": 0.7952635599694423
     },
     "test": {
-     "precision": 0.8529411764705882,
-     "recall": 0.725,
-     "f1": 0.7837837837837838,
-     "threshold": 0.5773608511891855,
-     "positives": 40,
-     "n": 159,
-     "roc_auc": 0.922373949579832
+     "precision": 0.13793103448275862,
+     "recall": 0.42105263157894735,
+     "f1": 0.2077922077922078,
+     "threshold": 0.12810949418565312,
+     "positives": 19,
+     "n": 318,
+     "roc_auc": 0.75734905826439
     }
    }
   },
-  "selected_model": "random_forest",
-  "baseline_age_only_test_auc": 0.8356092436974789
+  "selected_model": "logistic_regression",
+  "baseline_age_only_test_auc": 0.8495863404330224
  },
  "prioritization": {
   "pipes_with_service_impact": 9,
@@ -332,18 +333,18 @@
  },
  "simulation": {
   "pressure_min_m": 32.0,
-  "pressure_mean_m": 42.81682979228019,
+  "pressure_mean_m": 42.816829792280174,
   "pressure_max_m": 54.11425592207161,
   "negative_pressure_nodes": 0,
   "low_pressure_nodes_20m": 0,
-  "supply_lps_mean": 47.50984784351518,
+  "supply_lps_mean": 47.509847843515196,
   "demand_lps_mean": 44.12755102040816,
   "tank_levels_end_m": {
-   "T1": 4.121883396413267,
-   "T2": 8.0701036878487
+   "T1": 4.121883396413253,
+   "T2": 8.070103687848686
   },
-  "velocity_max_ms": 0.5565132270364903,
+  "velocity_max_ms": 0.5565132270364905,
   "mass_balance_note": "écart offre - demande = variation de stockage des réservoirs (cf. docs/scientific.md)"
  },
- "training_time_s": 24.5
+ "training_time_s": 25.2
 }

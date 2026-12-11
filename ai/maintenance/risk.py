@@ -15,9 +15,14 @@ Variables :
 
 Loi génératrice (hypothèse, coefficients inventés mais plausibles) — taux de casse annuel :
   λ = L_km · l0[mat] · (âge/40)^k[mat] · exp(0,04 (Pmoy − 40) + 0,25 σP + 0,6 sol_fort
-        + 0,3 sol_moyen + 0,3 trafic − 0,004 (D_mm − 150)) · (1 + 0,6 · casses_5ans)
-  casses(année) ~ Poisson(λ), simulées de 2006 à 2025.
-Évaluation temporelle : apprentissage 2006-2019, validation 2020-2022, test 2023-2025.
+        + 0,3 sol_moyen + 0,3 trafic − 0,004 (D_mm − 150)) · (1 + 0,3 · min(casses_5ans, 5))
+  casses(année) ~ Poisson(λ), simulées de 2006 à 2025, pour 12 historiques indépendants
+  (réplicats Monte-Carlo) du même réseau : 53 conduites seules donneraient trop peu de casses.
+Pas de repondération des classes : les probabilités restent calibrées sur le taux de casse ;
+le seuil de décision (alerte) est choisi sur la validation (F1 maximal).
+Évaluation : apprentissage = réplicats 0-9, années 2006-2019 ; validation = réplicats 0-9,
+2020-2022 ; test = réplicats 10-11 (historiques jamais vus), 2023-2025.
+Le réplicat 0 sert d'historique « officiel » du réseau pour l'inférence.
 """
 from __future__ import annotations
 
@@ -35,7 +40,7 @@ from xgboost import XGBClassifier
 
 from simulation.services import simulator as simsvc
 
-MAT_L0 = {"Fonte grise": 0.30, "Amiante-ciment": 0.25, "Acier": 0.16, "Fonte ductile": 0.08, "PVC": 0.10}
+MAT_L0 = {"Fonte grise": 0.14, "Amiante-ciment": 0.11, "Acier": 0.08, "Fonte ductile": 0.04, "PVC": 0.05}
 MAT_K = {"Fonte grise": 1.6, "Amiante-ciment": 1.4, "Acier": 1.3, "Fonte ductile": 1.0, "PVC": 0.8}
 MATERIALS = list(MAT_L0)
 YEARS = list(range(2006, 2026))
@@ -81,7 +86,7 @@ def true_rate(row, age, breaks_5y):
             * np.exp(0.04 * (row["pressure_mean"] - 40) + 0.25 * row["pressure_std"]
                      + 0.6 * (row["soil"] == "fort") + 0.3 * (row["soil"] == "moyen")
                      + 0.3 * row["traffic"] - 0.004 * (row["diameter_mm"] - 150))
-            * (1 + 0.6 * breaks_5y))
+            * (1 + 0.3 * min(breaks_5y, 5)))
 
 
 def features_for(row, year, history: list[int]):
@@ -97,9 +102,12 @@ def features_for(row, year, history: list[int]):
     return f
 
 
-def synth_history(static: pd.DataFrame, seed: int = 11):
-    """Historique synthétique de casses 2006-2025 (panel conduite x année)."""
-    rng = np.random.default_rng(seed)
+N_REPLICAS = 12
+
+
+def synth_history(static: pd.DataFrame, seed: int = 11, replica: int = 0):
+    """Historique synthétique de casses 2006-2025 (panel conduite x année) d'un réplicat."""
+    rng = np.random.default_rng(seed + 1000 * replica)
     rows, hist = [], {}
     for pid, row in static.iterrows():
         h = []
@@ -110,7 +118,8 @@ def synth_history(static: pd.DataFrame, seed: int = 11):
             f = features_for(row, y, h)
             lam = true_rate(row, y - row["install_year"], f["breaks_5y"])
             n = int(rng.poisson(lam))
-            rows.append({"pipe_id": pid, "year": y, **f, "breaks": n, "y": int(n > 0), "true_rate": lam})
+            rows.append({"pipe_id": pid, "replica": replica, "year": y, **f, "breaks": n, "y": int(n > 0),
+                         "true_rate": lam})
             h.append(n)
         hist[pid] = h
     return pd.DataFrame(rows), hist
@@ -118,10 +127,8 @@ def synth_history(static: pd.DataFrame, seed: int = 11):
 
 def _models():
     return {
-        "logistic_regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=0.5,
-                                                                                  class_weight="balanced")),
-        "random_forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=0,
-                                                class_weight="balanced_subsample"),
+        "logistic_regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=0.5)),
+        "random_forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=10, random_state=0, n_jobs=-1),
         "xgboost": XGBClassifier(n_estimators=250, max_depth=3, learning_rate=0.05, subsample=0.8,
                                  colsample_bytree=0.8, random_state=0, eval_metric="logloss"),
     }
@@ -139,10 +146,16 @@ def _metrics(y, p, thr):
 
 def train_and_evaluate():
     static = pipe_static_table()
-    panel, hist = synth_history(static)
-    tr = panel[panel.year <= 2019]
-    va = panel[(panel.year >= 2020) & (panel.year <= 2022)]
-    te = panel[panel.year >= 2023]
+    panels, hist = [], None
+    for r in range(N_REPLICAS):
+        p, h = synth_history(static, replica=r)
+        panels.append(p)
+        if r == 0:
+            hist = h
+    panel = pd.concat(panels, ignore_index=True)
+    tr = panel[(panel.replica < 10) & (panel.year <= 2019)]
+    va = panel[(panel.replica < 10) & (panel.year >= 2020) & (panel.year <= 2022)]
+    te = panel[(panel.replica >= 10) & (panel.year >= 2023)]
     results, fitted = {}, {}
     for name, m in _models().items():
         m.fit(tr[FEATURES], tr["y"])
@@ -159,7 +172,8 @@ def train_and_evaluate():
     age_auc = roc_auc_score(te["y"], te["age"]) if 0 < te["y"].sum() < len(te) else None
     summary = {
         "data_origin": "SYNTHÉTIQUE (loi génératrice documentée dans ai/maintenance/risk.py)",
-        "horizon_years": 1, "split": "temporel : train 2006-2019, val 2020-2022, test 2023-2025",
+        "horizon_years": 1, "replicas": N_REPLICAS,
+        "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-11 / 2023-2025",
         "n_pipe_years": {"train": len(tr), "val": len(va), "test": len(te)},
         "break_rate_train": float(tr["y"].mean()),
         "models": results, "selected_model": best, "baseline_age_only_test_auc": age_auc,
@@ -201,18 +215,30 @@ class RiskModel:
         return out
 
     def explain(self, x: pd.DataFrame, k: int = 4):
-        """Contributions des variables (SHAP exact pour XGBoost, linéaire pour la régression logistique,
-        écart à la moyenne × importance pour la forêt aléatoire)."""
-        if self.name == "xgboost":
-            contrib = self.model.get_booster().predict(
-                __import__("xgboost").DMatrix(x[FEATURES]), pred_contribs=True)[0][:-1]
-        elif self.name == "logistic_regression":
-            sc, lr = self.model.steps[0][1], self.model.steps[1][1]
-            contrib = ((x[FEATURES].to_numpy()[0] - sc.mean_) / sc.scale_) * lr.coef_[0]
-        else:
-            imp = self.model.feature_importances_
-            z = (x[FEATURES].to_numpy()[0] - self.ref_mean.to_numpy()) / (self.ref_mean.abs().to_numpy() + 1e-9)
-            contrib = imp * np.sign(z) * np.minimum(np.abs(z), 3)
+        """Contribution de chaque variable = P(x) − P(x avec cette variable remplacée par sa valeur
+        moyenne sur le réseau) : explication par ablation, identique pour les trois modèles."""
+        X = x[FEATURES]
+        p0 = float(self.model.predict_proba(X)[:, 1][0])
+        rows = []
+        for f in FEATURES:
+            if f.startswith("mat_"):
+                continue
+            Xa = X.copy()
+            Xa[f] = self.ref_mean[f]
+            rows.append(Xa)
+        # matériau : variable catégorielle -> remplacée par le matériau le plus courant
+        Xm = X.copy()
+        for m in MATERIALS:
+            Xm[f"mat_{m}"] = float(m == "Fonte ductile")
+        rows.append(Xm)
+        pa = self.model.predict_proba(pd.concat(rows)[FEATURES])[:, 1]
+        names = [f for f in FEATURES if not f.startswith("mat_")] + ["material"]
+        contrib = p0 - pa
         order = np.argsort(-np.abs(contrib))[:k]
-        return [{"feature": FEATURES[i], "label": FEATURE_LABELS[FEATURES[i]],
-                 "value": float(x[FEATURES].iloc[0, i]), "contribution": float(contrib[i])} for i in order]
+        mat = next((m for m in MATERIALS if X[f"mat_{m}"].iloc[0] == 1), "?")
+        out = []
+        for i in order:
+            n = names[i]
+            out.append({"feature": n, "label": "Matériau" if n == "material" else FEATURE_LABELS[n],
+                        "value": mat if n == "material" else float(X[n].iloc[0]), "contribution": float(contrib[i])})
+        return out
