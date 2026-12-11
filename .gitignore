@@ -8,3 +8,5 @@ frontend/dist/
 ai/datasets/episodes.npz
 ai/datasets/episodes_meta.json
 *.log
+temp.*
+*.rpt

@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wnt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wnt}
+      POSTGRES_DB: ${POSTGRES_DB:-waternettwin}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wnt} -d ${POSTGRES_DB:-waternettwin}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "${DB_PORT:-5432}:5432"
+
+  backend:
+    image: waternettwin-ai-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wnt}:${POSTGRES_PASSWORD:-wnt}@db:5432/${POSTGRES_DB:-waternettwin}
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-8080},http://localhost:5173
+      MAINTENANCE_CREWS: ${MAINTENANCE_CREWS:-3}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    image: waternettwin-ai-frontend
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  pgdata:

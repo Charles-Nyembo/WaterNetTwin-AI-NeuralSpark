@@ -250,12 +250,12 @@
  "maintenance": {
   "data_origin": "SYNTHÉTIQUE (loi génératrice documentée dans ai/maintenance/risk.py)",
   "horizon_years": 1,
-  "replicas": 12,
-  "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-11 / 2023-2025",
+  "replicas": 16,
+  "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-15 / 2023-2025",
   "n_pipe_years": {
    "train": 6450,
    "val": 1590,
-   "test": 318
+   "test": 954
   },
   "break_rate_train": 0.05116279069767442,
   "models": {
@@ -264,19 +264,19 @@
      "precision": 0.21367521367521367,
      "recall": 0.3246753246753247,
      "f1": 0.25773195876288657,
-     "threshold": 0.1877302897457077,
+     "threshold": 0.1877302897457078,
      "positives": 77,
      "n": 1590,
      "roc_auc": 0.8223534561935091
     },
     "test": {
-     "precision": 0.3333333333333333,
-     "recall": 0.7368421052631579,
-     "f1": 0.45901639344262296,
-     "threshold": 0.1877302897457077,
-     "positives": 19,
-     "n": 318,
-     "roc_auc": 0.87158950888928
+     "precision": 0.30701754385964913,
+     "recall": 0.603448275862069,
+     "f1": 0.4069767441860465,
+     "threshold": 0.1877302897457078,
+     "positives": 58,
+     "n": 954,
+     "roc_auc": 0.854824122536946
     }
    },
    "random_forest": {
@@ -290,13 +290,13 @@
      "roc_auc": 0.7991304795666989
     },
     "test": {
-     "precision": 0.5,
-     "recall": 0.5263157894736842,
-     "f1": 0.5128205128205128,
+     "precision": 0.43636363636363634,
+     "recall": 0.41379310344827586,
+     "f1": 0.4247787610619469,
      "threshold": 0.2088972219968373,
-     "positives": 19,
-     "n": 318,
-     "roc_auc": 0.8494103150853722
+     "positives": 58,
+     "n": 954,
+     "roc_auc": 0.8378040332512315
     }
    },
    "xgboost": {
@@ -310,18 +310,18 @@
      "roc_auc": 0.7952635599694423
     },
     "test": {
-     "precision": 0.13793103448275862,
-     "recall": 0.42105263157894735,
-     "f1": 0.2077922077922078,
+     "precision": 0.1595744680851064,
+     "recall": 0.5172413793103449,
+     "f1": 0.24390243902439024,
      "threshold": 0.12810949418565312,
-     "positives": 19,
-     "n": 318,
-     "roc_auc": 0.75734905826439
+     "positives": 58,
+     "n": 954,
+     "roc_auc": 0.7880618842364533
     }
    }
   },
   "selected_model": "logistic_regression",
-  "baseline_age_only_test_auc": 0.8495863404330224
+  "baseline_age_only_test_auc": 0.8185421798029556
  },
  "prioritization": {
   "pipes_with_service_impact": 9,
@@ -333,18 +333,18 @@
  },
  "simulation": {
   "pressure_min_m": 32.0,
-  "pressure_mean_m": 42.816829792280174,
-  "pressure_max_m": 54.11425592207161,
+  "pressure_mean_m": 42.81682979228019,
+  "pressure_max_m": 54.11425592207162,
   "negative_pressure_nodes": 0,
   "low_pressure_nodes_20m": 0,
-  "supply_lps_mean": 47.509847843515196,
+  "supply_lps_mean": 47.50984784351519,
   "demand_lps_mean": 44.12755102040816,
   "tank_levels_end_m": {
    "T1": 4.121883396413253,
-   "T2": 8.070103687848686
+   "T2": 8.0701036878487
   },
-  "velocity_max_ms": 0.5565132270364905,
+  "velocity_max_ms": 0.5565132270364902,
   "mass_balance_note": "écart offre - demande = variation de stockage des réservoirs (cf. docs/scientific.md)"
  },
- "training_time_s": 25.2
+ "training_time_s": 27.5
 }

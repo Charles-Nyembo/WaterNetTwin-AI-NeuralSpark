@@ -16,12 +16,12 @@ Variables :
 Loi génératrice (hypothèse, coefficients inventés mais plausibles) — taux de casse annuel :
   λ = L_km · l0[mat] · (âge/40)^k[mat] · exp(0,04 (Pmoy − 40) + 0,25 σP + 0,6 sol_fort
         + 0,3 sol_moyen + 0,3 trafic − 0,004 (D_mm − 150)) · (1 + 0,3 · min(casses_5ans, 5))
-  casses(année) ~ Poisson(λ), simulées de 2006 à 2025, pour 12 historiques indépendants
-  (réplicats Monte-Carlo) du même réseau : 53 conduites seules donneraient trop peu de casses.
+  casses(année) ~ Poisson(λ), simulées de 2006 à 2025, pour 16 historiques indépendants
+  (réplicats Monte-Carlo, 16) du même réseau : 53 conduites seules donneraient trop peu de casses.
 Pas de repondération des classes : les probabilités restent calibrées sur le taux de casse ;
 le seuil de décision (alerte) est choisi sur la validation (F1 maximal).
 Évaluation : apprentissage = réplicats 0-9, années 2006-2019 ; validation = réplicats 0-9,
-2020-2022 ; test = réplicats 10-11 (historiques jamais vus), 2023-2025.
+2020-2022 ; test = réplicats 10-15 (historiques jamais vus), 2023-2025.
 Le réplicat 0 sert d'historique « officiel » du réseau pour l'inférence.
 """
 from __future__ import annotations
@@ -102,7 +102,7 @@ def features_for(row, year, history: list[int]):
     return f
 
 
-N_REPLICAS = 12
+N_REPLICAS = 16
 
 
 def synth_history(static: pd.DataFrame, seed: int = 11, replica: int = 0):
@@ -173,7 +173,7 @@ def train_and_evaluate():
     summary = {
         "data_origin": "SYNTHÉTIQUE (loi génératrice documentée dans ai/maintenance/risk.py)",
         "horizon_years": 1, "replicas": N_REPLICAS,
-        "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-11 / 2023-2025",
+        "split": "train : réplicats 0-9 / 2006-2019 ; val : réplicats 0-9 / 2020-2022 ; test : réplicats 10-15 / 2023-2025",
         "n_pipe_years": {"train": len(tr), "val": len(va), "test": len(te)},
         "break_rate_train": float(tr["y"].mean()),
         "models": results, "selected_model": best, "baseline_age_only_test_auc": age_auc,

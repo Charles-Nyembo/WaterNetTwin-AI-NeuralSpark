@@ -147,7 +147,7 @@ def validate_readings(readings: list[dict], window_start: datetime | None = None
 
     ok = df[df["quality_status"] == "ok"]
     wide = ok.pivot_table(index="ts", columns="sensor_id", values="value", aggfunc="first")
-    all_ts = pd.DatetimeIndex(sorted(df["ts"].dropna().unique()))
+    all_ts = pd.DatetimeIndex(sorted(df.loc[df["quality_status"] != "invalid_timestamp", "ts"].dropna().unique()))
     wide = wide.reindex(index=all_ts, columns=[s.sensor_id for s in SENSORS])
 
     # pics : écart à la médiane glissante (fenêtre 5) > 6 x MAD robuste du capteur

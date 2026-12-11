@@ -1,0 +1,6 @@
+frontend
+**/__pycache__
+.git
+ai/datasets/episodes.npz
+ai/datasets/episodes_meta.json
+temp.*
