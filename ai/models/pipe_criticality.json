@@ -1,0 +1,426 @@
+{
+ "PA01": {
+  "unmet_demand_frac": 0.5267984738263896,
+  "low_pressure_nodes": 37,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 1.0,
+  "criticality": 1.0
+ },
+ "PA02": {
+  "unmet_demand_frac": 6.992672135041741e-12,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 7.964342133625347e-12,
+  "criticality": 0.2000000000063715
+ },
+ "PA03": {
+  "unmet_demand_frac": 0.0,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 0.0,
+  "criticality": 0.2
+ },
+ "PA04": {
+  "unmet_demand_frac": 1.435010432858597e-12,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 1.6344129728798517e-12,
+  "criticality": 0.20000000000130755
+ },
+ "PA05": {
+  "unmet_demand_frac": 1.1737633639311408e-12,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 1.3368641963658727e-12,
+  "criticality": 0.2000000000010695
+ },
+ "PA06": {
+  "unmet_demand_frac": 0.0,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 0.0,
+  "criticality": 0.2
+ },
+ "PA07": {
+  "unmet_demand_frac": 0.0,
+  "low_pressure_nodes": 0,
+  "zone": "A",
+  "zone_weight": 1.0,
+  "hydraulic_impact": 0.0,
+  "criticality": 0.2
+ },
+ "PAB1": {
+  "unmet_demand_frac": 9.166239533201542e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.0439938597341888e-12,
+  "criticality": 0.12000000000050112
+ },
+ "PAB2": {
+  "unmet_demand_frac": 8.515175690041138e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 9.698405875998091e-13,
+  "criticality": 0.12000000000046553
+ },
+ "PAC1": {
+  "unmet_demand_frac": 4.356171644615835e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 4.961485495174131e-13,
+  "criticality": 0.16000000000031755
+ },
+ "PAC2": {
+  "unmet_demand_frac": 3.352054569154882e-12,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 3.817840865947053e-12,
+  "criticality": 0.16000000000244344
+ },
+ "PAC3": {
+  "unmet_demand_frac": 2.4693187969456004e-12,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 2.8124441352418002e-12,
+  "criticality": 0.16000000000179998
+ },
+ "PB01": {
+  "unmet_demand_frac": 4.688891968249859e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 5.340439125640048e-13,
+  "criticality": 0.12000000000025635
+ },
+ "PB02": {
+  "unmet_demand_frac": 1.9593530169559203e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 2.2316158238548425e-13,
+  "criticality": 0.12000000000010712
+ },
+ "PB03": {
+  "unmet_demand_frac": 4.1857038244823536e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 4.767330240058878e-13,
+  "criticality": 0.12000000000022884
+ },
+ "PB04": {
+  "unmet_demand_frac": 1.5711793060495587e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.78950325497794e-13,
+  "criticality": 0.1200000000000859
+ },
+ "PB05": {
+  "unmet_demand_frac": 1.2548896156814122e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.429263384041204e-13,
+  "criticality": 0.12000000000006861
+ },
+ "PB06": {
+  "unmet_demand_frac": 1.509564431302517e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.7193266567435107e-13,
+  "criticality": 0.12000000000008254
+ },
+ "PB07": {
+  "unmet_demand_frac": 7.640244468633148e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 8.701898181069197e-14,
+  "criticality": 0.12000000000004177
+ },
+ "PB08": {
+  "unmet_demand_frac": 7.517014719139065e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 8.56154498460034e-14,
+  "criticality": 0.1200000000000411
+ },
+ "PB09": {
+  "unmet_demand_frac": 1.0145916041679503e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.155574650926931e-13,
+  "criticality": 0.12000000000005548
+ },
+ "PB10": {
+  "unmet_demand_frac": 7.923672892469539e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 9.024710532947571e-13,
+  "criticality": 0.12000000000043319
+ },
+ "PB11": {
+  "unmet_demand_frac": 1.2138130325167178e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.3824789852182513e-13,
+  "criticality": 0.12000000000006636
+ },
+ "PB12": {
+  "unmet_demand_frac": 9.447614127879699e-15,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.0760411729279115e-14,
+  "criticality": 0.12000000000000516
+ },
+ "PB13": {
+  "unmet_demand_frac": 7.167863762239163e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 8.163877594605241e-14,
+  "criticality": 0.12000000000003919
+ },
+ "PB14": {
+  "unmet_demand_frac": 6.983019137998038e-15,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 7.953347799901954e-15,
+  "criticality": 0.12000000000000381
+ },
+ "PB15": {
+  "unmet_demand_frac": 2.0949057413994116e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 2.3860043399705866e-14,
+  "criticality": 0.12000000000001146
+ },
+ "PB16": {
+  "unmet_demand_frac": 4.682730480775155e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 5.3334214658166044e-14,
+  "criticality": 0.1200000000000256
+ },
+ "PB17": {
+  "unmet_demand_frac": 1.9922142834876756e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 2.269043342913205e-14,
+  "criticality": 0.12000000000001089
+ },
+ "PB18": {
+  "unmet_demand_frac": 0.017703780782845204,
+  "low_pressure_nodes": 1,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 0.030974628660457377,
+  "criticality": 0.13486782175701953
+ },
+ "PB19": {
+  "unmet_demand_frac": 2.752131072034521e-14,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 3.134554721137829e-14,
+  "criticality": 0.12000000000001504
+ },
+ "PB20": {
+  "unmet_demand_frac": 1.423303606656659e-13,
+  "low_pressure_nodes": 0,
+  "zone": "B",
+  "zone_weight": 0.6,
+  "hydraulic_impact": 1.6210794192153102e-13,
+  "criticality": 0.12000000000007781
+ },
+ "PC01": {
+  "unmet_demand_frac": 7.362977532271461e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 8.386103489014267e-13,
+  "criticality": 0.1600000000005367
+ },
+ "PC02": {
+  "unmet_demand_frac": 1.727270322075397e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 1.9672839705051597e-13,
+  "criticality": 0.16000000000012593
+ },
+ "PC03": {
+  "unmet_demand_frac": 8.784227309769886e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 1.000484368828843e-12,
+  "criticality": 0.16000000000064032
+ },
+ "PC04": {
+  "unmet_demand_frac": 3.5038325439484273e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 3.990709219597863e-13,
+  "criticality": 0.1600000000002554
+ },
+ "PC05": {
+  "unmet_demand_frac": 1.3267736362196272e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 1.5111360819813713e-13,
+  "criticality": 0.16000000000009673
+ },
+ "PC06": {
+  "unmet_demand_frac": 5.0934963124220986e-14,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 5.801265454046133e-14,
+  "criticality": 0.16000000000003714
+ },
+ "PC07": {
+  "unmet_demand_frac": 0.0,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 0.0,
+  "criticality": 0.16000000000000003
+ },
+ "PC08": {
+  "unmet_demand_frac": 2.6905161972874795e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 3.0643781229034e-13,
+  "criticality": 0.16000000000019612
+ },
+ "PC09": {
+  "unmet_demand_frac": 0.0,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 0.0,
+  "criticality": 0.16000000000000003
+ },
+ "PC10": {
+  "unmet_demand_frac": 7.291093511733246e-14,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 8.3042307910741e-14,
+  "criticality": 0.16000000000005318
+ },
+ "PC11": {
+  "unmet_demand_frac": 4.477347564951684e-14,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 5.099499471701842e-14,
+  "criticality": 0.16000000000003267
+ },
+ "PC12": {
+  "unmet_demand_frac": 1.663601618170121e-14,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 1.8947681523295837e-14,
+  "criticality": 0.16000000000001213
+ },
+ "PC13": {
+  "unmet_demand_frac": 4.826498521851585e-14,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 5.4971668616969396e-14,
+  "criticality": 0.1600000000000352
+ },
+ "PC14": {
+  "unmet_demand_frac": 2.9451910129085844e-13,
+  "low_pressure_nodes": 0,
+  "zone": "C",
+  "zone_weight": 0.8,
+  "hydraulic_impact": 3.3544413956057067e-13,
+  "criticality": 0.16000000000021472
+ },
+ "PD01": {
+  "unmet_demand_frac": 0.11286160248529553,
+  "low_pressure_nodes": 7,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.20422001446108748,
+  "criticality": 0.145350404627548
+ },
+ "PD02": {
+  "unmet_demand_frac": 0.044259451956282544,
+  "low_pressure_nodes": 3,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.08284197705560298,
+  "criticality": 0.10650943265779296
+ },
+ "PD03": {
+  "unmet_demand_frac": 0.01549080818410063,
+  "low_pressure_nodes": 1,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.02845415142823911,
+  "criticality": 0.08910532845703652
+ },
+ "PD04": {
+  "unmet_demand_frac": 0.033194588965573056,
+  "low_pressure_nodes": 2,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.059428780087132954,
+  "criticality": 0.09901720962788256
+ },
+ "PD05": {
+  "unmet_demand_frac": 0.013277835586886161,
+  "low_pressure_nodes": 1,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.025933674197763566,
+  "criticality": 0.08829877574328436
+ },
+ "PD06": {
+  "unmet_demand_frac": 0.015490808184245015,
+  "low_pressure_nodes": 1,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.028454151428403556,
+  "criticality": 0.08910532845708914
+ },
+ "PD07": {
+  "unmet_demand_frac": 0.013277835587155212,
+  "low_pressure_nodes": 1,
+  "zone": "D",
+  "zone_weight": 0.4,
+  "hydraulic_impact": 0.02593367419807,
+  "criticality": 0.08829877574338241
+ }
+}

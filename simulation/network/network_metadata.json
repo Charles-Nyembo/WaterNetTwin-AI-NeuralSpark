@@ -1,0 +1,475 @@
+{
+  "name": "WaterNetTwin-AI municipal network (synthetic, Medium)",
+  "seed": 2026,
+  "synthetic": true,
+  "zones": {
+    "A": {
+      "label": "Alimentation principale",
+      "criticality": 1.0
+    },
+    "B": {
+      "label": "Résidentiel",
+      "criticality": 0.6
+    },
+    "C": {
+      "label": "Commercial",
+      "criticality": 0.8
+    },
+    "D": {
+      "label": "Périphérie",
+      "criticality": 0.4
+    }
+  },
+  "node_zone": {
+    "JA01": "A",
+    "JA02": "A",
+    "JA03": "A",
+    "JA04": "A",
+    "JA05": "A",
+    "JA06": "A",
+    "JB01": "B",
+    "JB02": "B",
+    "JB03": "B",
+    "JB04": "B",
+    "JB05": "B",
+    "JB06": "B",
+    "JB07": "B",
+    "JB08": "B",
+    "JB09": "B",
+    "JB10": "B",
+    "JB11": "B",
+    "JB12": "B",
+    "JB13": "B",
+    "JB14": "B",
+    "JC01": "C",
+    "JC02": "C",
+    "JC03": "C",
+    "JC04": "C",
+    "JC05": "C",
+    "JC06": "C",
+    "JC07": "C",
+    "JC08": "C",
+    "JC09": "C",
+    "JC10": "C",
+    "JD01": "D",
+    "JD02": "D",
+    "JD03": "D",
+    "JD04": "D",
+    "JD05": "D",
+    "JD06": "D",
+    "JD07": "D",
+    "JD08": "D",
+    "R1": "A",
+    "T1": "A",
+    "T2": "C"
+  },
+  "pipes": {
+    "PA01": {
+      "zone": "A",
+      "material": "Acier",
+      "install_year": 1970,
+      "diameter_mm": 400,
+      "length_m": 400
+    },
+    "PA02": {
+      "zone": "A",
+      "material": "Acier",
+      "install_year": 1989,
+      "diameter_mm": 350,
+      "length_m": 400
+    },
+    "PA03": {
+      "zone": "A",
+      "material": "Fonte ductile",
+      "install_year": 2008,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PA04": {
+      "zone": "A",
+      "material": "Acier",
+      "install_year": 1981,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PA05": {
+      "zone": "A",
+      "material": "PVC",
+      "install_year": 2015,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PA06": {
+      "zone": "A",
+      "material": "Acier",
+      "install_year": 1975,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PA07": {
+      "zone": "A",
+      "material": "Acier",
+      "install_year": 1975,
+      "diameter_mm": 300,
+      "length_m": 350
+    },
+    "PAB1": {
+      "zone": "B",
+      "material": "Fonte ductile",
+      "install_year": 2019,
+      "diameter_mm": 250,
+      "length_m": 450
+    },
+    "PAB2": {
+      "zone": "B",
+      "material": "Fonte ductile",
+      "install_year": 2006,
+      "diameter_mm": 300,
+      "length_m": 450
+    },
+    "PAC1": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2012,
+      "diameter_mm": 250,
+      "length_m": 450
+    },
+    "PAC2": {
+      "zone": "C",
+      "material": "PVC",
+      "install_year": 2013,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PAC3": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2001,
+      "diameter_mm": 250,
+      "length_m": 450
+    },
+    "PB01": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1958,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PB02": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1970,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PB03": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1972,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PB04": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1972,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PB05": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1990,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PB06": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1964,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PB07": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1973,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PB08": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1966,
+      "diameter_mm": 100,
+      "length_m": 400
+    },
+    "PB09": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1979,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PB10": {
+      "zone": "B",
+      "material": "PVC",
+      "install_year": 2019,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PB11": {
+      "zone": "B",
+      "material": "PVC",
+      "install_year": 2000,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB12": {
+      "zone": "B",
+      "material": "Fonte ductile",
+      "install_year": 1997,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB13": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1980,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB14": {
+      "zone": "B",
+      "material": "Fonte ductile",
+      "install_year": 2000,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB15": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1965,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB16": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1973,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PB17": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1957,
+      "diameter_mm": 100,
+      "length_m": 350
+    },
+    "PB18": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1973,
+      "diameter_mm": 100,
+      "length_m": 400
+    },
+    "PB19": {
+      "zone": "B",
+      "material": "Amiante-ciment",
+      "install_year": 1977,
+      "diameter_mm": 100,
+      "length_m": 400
+    },
+    "PB20": {
+      "zone": "B",
+      "material": "Fonte grise",
+      "install_year": 1970,
+      "diameter_mm": 150,
+      "length_m": 900
+    },
+    "PC01": {
+      "zone": "C",
+      "material": "Acier",
+      "install_year": 2000,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PC02": {
+      "zone": "C",
+      "material": "Acier",
+      "install_year": 1987,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PC03": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 1997,
+      "diameter_mm": 250,
+      "length_m": 400
+    },
+    "PC04": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2000,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PC05": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 1986,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PC06": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2009,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PC07": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2013,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PC08": {
+      "zone": "C",
+      "material": "Acier",
+      "install_year": 1970,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PC09": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 2012,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PC10": {
+      "zone": "C",
+      "material": "Fonte ductile",
+      "install_year": 1996,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PC11": {
+      "zone": "C",
+      "material": "Fonte grise",
+      "install_year": 1959,
+      "diameter_mm": 200,
+      "length_m": 350
+    },
+    "PC12": {
+      "zone": "C",
+      "material": "PVC",
+      "install_year": 2020,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PC13": {
+      "zone": "C",
+      "material": "Fonte grise",
+      "install_year": 1961,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PC14": {
+      "zone": "C",
+      "material": "Acier",
+      "install_year": 1981,
+      "diameter_mm": 150,
+      "length_m": 650
+    },
+    "PD01": {
+      "zone": "D",
+      "material": "PVC",
+      "install_year": 2005,
+      "diameter_mm": 200,
+      "length_m": 400
+    },
+    "PD02": {
+      "zone": "D",
+      "material": "PVC",
+      "install_year": 2010,
+      "diameter_mm": 150,
+      "length_m": 400
+    },
+    "PD03": {
+      "zone": "D",
+      "material": "Amiante-ciment",
+      "install_year": 1978,
+      "diameter_mm": 100,
+      "length_m": 350
+    },
+    "PD04": {
+      "zone": "D",
+      "material": "Fonte ductile",
+      "install_year": 2019,
+      "diameter_mm": 150,
+      "length_m": 350
+    },
+    "PD05": {
+      "zone": "D",
+      "material": "Amiante-ciment",
+      "install_year": 1972,
+      "diameter_mm": 100,
+      "length_m": 350
+    },
+    "PD06": {
+      "zone": "D",
+      "material": "Fonte ductile",
+      "install_year": 1990,
+      "diameter_mm": 100,
+      "length_m": 400
+    },
+    "PD07": {
+      "zone": "D",
+      "material": "PVC",
+      "install_year": 1996,
+      "diameter_mm": 100,
+      "length_m": 400
+    }
+  },
+  "pumps": {
+    "PU1": {
+      "zone": "A",
+      "schedule": "24/24"
+    },
+    "PU2": {
+      "zone": "A",
+      "schedule": "06-10h, 16-21h"
+    }
+  },
+  "valves": {
+    "V-D1": {
+      "zone": "C",
+      "type": "PRV",
+      "setting": 32.0
+    },
+    "V-BC": {
+      "zone": "B",
+      "type": "TCV",
+      "setting": 0.5
+    }
+  },
+  "pump_curve_lps_m": [
+    [
+      0.0,
+      65.0
+    ],
+    [
+      25.0,
+      55.0
+    ],
+    [
+      45.0,
+      38.0
+    ]
+  ]
+}

@@ -1,0 +1,349 @@
+{
+ "dataset": {
+  "episodes": 997,
+  "steps_per_episode": 49,
+  "step_minutes": 30,
+  "by_split": {
+   "train": 599,
+   "val": 199,
+   "test": 199
+  },
+  "by_type": {
+   "normal": 240,
+   "leak": 540,
+   "pump_failure": 60,
+   "valve_malfunction": 67,
+   "sensor_fault": 90
+  },
+  "origin": "synthétique (simulations WNTR + bruit capteurs)"
+ },
+ "detection": {
+  "threshold": 69.13019635505316,
+  "ledoit_wolf_shrinkage": 0.0032051873061227274,
+  "window_steps": 4,
+  "persistence_steps": 2,
+  "by_type": {
+   "leak": {
+    "n": 108,
+    "detection_rate": 0.8333333333333334,
+    "median_delay_h": 1.25
+   },
+   "pump_failure": {
+    "n": 12,
+    "detection_rate": 1.0,
+    "median_delay_h": 0.0
+   },
+   "valve_malfunction": {
+    "n": 13,
+    "detection_rate": 1.0,
+    "median_delay_h": 0.5
+   },
+   "sensor_fault": {
+    "n": 18,
+    "detection_rate": 1.0,
+    "median_delay_h": 3.0
+   }
+  },
+  "leak_by_size": {
+   "small": {
+    "n": 35,
+    "range_lps": [
+     1.0,
+     2.5
+    ],
+    "detection_rate": 0.5428571428571428,
+    "median_delay_h": 2.5
+   },
+   "medium": {
+    "n": 35,
+    "range_lps": [
+     2.5,
+     6.0
+    ],
+    "detection_rate": 0.9428571428571428,
+    "median_delay_h": 1.5
+   },
+   "large": {
+    "n": 38,
+    "range_lps": [
+     6.0,
+     14.0
+    ],
+    "detection_rate": 1.0,
+    "median_delay_h": 1.0
+   }
+  },
+  "normal_test_days": 48,
+  "false_alarm_days_rate": 0.020833333333333332,
+  "window_level_comparison": {
+   "statistical_threshold": {
+    "precision": 0.9964007198560288,
+    "recall": 0.7981739548294089,
+    "f1": 0.8863393810032018,
+    "false_positive_rate": 0.00255863539445629,
+    "n_windows": 4426
+   },
+   "isolation_forest": {
+    "precision": 0.9895384615384616,
+    "recall": 0.7727054300816915,
+    "f1": 0.8677819751753912,
+    "false_positive_rate": 0.007249466950959489,
+    "n_windows": 4426
+   },
+   "random_forest": {
+    "precision": 0.9554173146708139,
+    "recall": 0.8856319077366651,
+    "f1": 0.9192019950124688,
+    "false_positive_rate": 0.03667377398720682,
+    "n_windows": 4426
+   },
+   "xgboost": {
+    "precision": 0.9519876097057305,
+    "recall": 0.8861124459394522,
+    "f1": 0.9178695868591339,
+    "false_positive_rate": 0.0396588486140725,
+    "n_windows": 4426
+   }
+  },
+  "classification": {
+   "classes": [
+    "normal",
+    "leak",
+    "pump_failure",
+    "valve_malfunction",
+    "sensor_fault"
+   ],
+   "models": {
+    "random_forest": {
+     "val_macro_f1": 0.893924984112016,
+     "test_macro_f1": 0.9230437833982512,
+     "test_per_class_f1": {
+      "normal": 0.9330855018587361,
+      "leak": 0.8985208118335053,
+      "pump_failure": 0.9727891156462585,
+      "valve_malfunction": 0.9085365853658537,
+      "sensor_fault": 0.9022869022869023
+     },
+     "confusion_matrix": [
+      [
+       2259,
+       81,
+       0,
+       0,
+       5
+      ],
+      [
+       186,
+       1306,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       8,
+       143,
+       0,
+       0
+      ],
+      [
+       29,
+       1,
+       0,
+       149,
+       0
+      ],
+      [
+       23,
+       15,
+       0,
+       0,
+       217
+      ]
+     ]
+    },
+    "xgboost": {
+     "val_macro_f1": 0.9028982124331906,
+     "test_macro_f1": 0.9209150368292358,
+     "test_per_class_f1": {
+      "normal": 0.9317335539925528,
+      "leak": 0.8964334705075446,
+      "pump_failure": 0.9727891156462585,
+      "valve_malfunction": 0.9063444108761329,
+      "sensor_fault": 0.8972746331236897
+     },
+     "confusion_matrix": [
+      [
+       2252,
+       90,
+       0,
+       1,
+       2
+      ],
+      [
+       183,
+       1307,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       8,
+       143,
+       0,
+       0
+      ],
+      [
+       28,
+       1,
+       0,
+       150,
+       0
+      ],
+      [
+       26,
+       14,
+       0,
+       1,
+       214
+      ]
+     ]
+    }
+   },
+   "selected": "xgboost",
+   "note": "fenêtres de 2 h ; séparation par épisode ; étiquette = type du défaut à partir de 1 h après son début"
+  }
+ },
+ "localization": {
+  "n_detected_test_leaks": 90,
+  "candidates": 53,
+  "tau": 15.538424037693629,
+  "top1": 0.45555555555555555,
+  "top3": 0.6666666666666666,
+  "top5": 0.8,
+  "mrr": 0.603558950795793,
+  "credible90_coverage": 0.8555555555555555,
+  "credible90_median_size": 4.0,
+  "random_baseline_top3": 0.05660377358490566,
+  "by_size": {
+   "small": {
+    "n": 19,
+    "top1": 0.5263157894736842,
+    "top3": 0.8947368421052632,
+    "mrr": 0.7181286549707601
+   },
+   "medium": {
+    "n": 33,
+    "top1": 0.45454545454545453,
+    "top3": 0.6363636363636364,
+    "mrr": 0.5913717861086282
+   },
+   "large": {
+    "n": 38,
+    "top1": 0.42105263157894735,
+    "top3": 0.5789473684210527,
+    "mrr": 0.5568576890945311
+   }
+  }
+ },
+ "maintenance": {
+  "data_origin": "SYNTHÉTIQUE (loi génératrice documentée dans ai/maintenance/risk.py)",
+  "horizon_years": 1,
+  "split": "temporel : train 2006-2019, val 2020-2022, test 2023-2025",
+  "n_pipe_years": {
+   "train": 645,
+   "val": 159,
+   "test": 159
+  },
+  "break_rate_train": 0.14263565891472868,
+  "models": {
+   "logistic_regression": {
+    "validation": {
+     "precision": 0.8333333333333334,
+     "recall": 0.8064516129032258,
+     "f1": 0.819672131147541,
+     "threshold": 0.866466673540955,
+     "positives": 31,
+     "n": 159,
+     "roc_auc": 0.952116935483871
+    },
+    "test": {
+     "precision": 0.8787878787878788,
+     "recall": 0.725,
+     "f1": 0.7945205479452054,
+     "threshold": 0.866466673540955,
+     "positives": 40,
+     "n": 159,
+     "roc_auc": 0.9174369747899159
+    }
+   },
+   "random_forest": {
+    "validation": {
+     "precision": 0.8666666666666667,
+     "recall": 0.8387096774193549,
+     "f1": 0.8524590163934426,
+     "threshold": 0.8042876197475496,
+     "positives": 31,
+     "n": 159,
+     "roc_auc": 0.9552671370967741
+    },
+    "test": {
+     "precision": 0.8787878787878788,
+     "recall": 0.725,
+     "f1": 0.7945205479452054,
+     "threshold": 0.8042876197475496,
+     "positives": 40,
+     "n": 159,
+     "roc_auc": 0.9135504201680672
+    }
+   },
+   "xgboost": {
+    "validation": {
+     "precision": 0.8,
+     "recall": 0.7741935483870968,
+     "f1": 0.7868852459016393,
+     "threshold": 0.5773608511891855,
+     "positives": 31,
+     "n": 159,
+     "roc_auc": 0.9450604838709677
+    },
+    "test": {
+     "precision": 0.8529411764705882,
+     "recall": 0.725,
+     "f1": 0.7837837837837838,
+     "threshold": 0.5773608511891855,
+     "positives": 40,
+     "n": 159,
+     "roc_auc": 0.922373949579832
+    }
+   }
+  },
+  "selected_model": "random_forest",
+  "baseline_age_only_test_auc": 0.8356092436974789
+ },
+ "prioritization": {
+  "pipes_with_service_impact": 9,
+  "weights_default": {
+   "risk": 1.0,
+   "criticality": 1.0,
+   "cost": 1.0
+  }
+ },
+ "simulation": {
+  "pressure_min_m": 32.0,
+  "pressure_mean_m": 42.81682979228019,
+  "pressure_max_m": 54.11425592207161,
+  "negative_pressure_nodes": 0,
+  "low_pressure_nodes_20m": 0,
+  "supply_lps_mean": 47.50984784351518,
+  "demand_lps_mean": 44.12755102040816,
+  "tank_levels_end_m": {
+   "T1": 4.121883396413267,
+   "T2": 8.0701036878487
+  },
+  "velocity_max_ms": 0.5565132270364903,
+  "mass_balance_note": "écart offre - demande = variation de stockage des réservoirs (cf. docs/scientific.md)"
+ },
+ "training_time_s": 24.5
+}

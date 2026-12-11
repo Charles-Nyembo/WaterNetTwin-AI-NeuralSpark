@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+frontend/dist/
+.env
+.pytest_cache/
+ai/datasets/episodes.npz
+ai/datasets/episodes_meta.json
+*.log

@@ -1,0 +1,271 @@
+[TITLE]
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ JA01                              38               0 RES                        ;
+ JA02                              40             0.8 RES                        ;
+ JA03                              42               1 RES                        ;
+ JA04                              44             0.8 RES                        ;
+ JA05                              36             0.8 COM                        ;
+ JA06                              43             0.9 RES                        ;
+ JB01                              40             1.2 RES                        ;
+ JB02                              38             1.3 RES                        ;
+ JB03                              36             1.1 RES                        ;
+ JB04                              42             1.2 RES                        ;
+ JB05                              40             1.4 RES                        ;
+ JB06                              37             1.2 RES                        ;
+ JB07                              44               1 RES                        ;
+ JB08                              42             1.3 RES                        ;
+ JB09                              39             1.1 RES                        ;
+ JB10                              46             0.9 RES                        ;
+ JB11                              44               1 RES                        ;
+ JB12                              41             0.9 RES                        ;
+ JB13                              38             0.8 RES                        ;
+ JB14                              47             0.7 RES                        ;
+ JC01                              34             2.2 COM                        ;
+ JC02                              32             2.6 COM                        ;
+ JC03                              30               2 COM                        ;
+ JC04                              33             2.4 COM                        ;
+ JC05                              31               3 COM                        ;
+ JC06                              29             2.2 COM                        ;
+ JC07                              32             1.8 COM                        ;
+ JC08                              30             2.1 COM                        ;
+ JC09                              28             1.6 COM                        ;
+ JC10                              34             1.2 COM                        ;
+ JD01                              18               0 RES                        ;
+ JD02                              14             0.9 RES                        ;
+ JD03                              10             0.8 RES                        ;
+ JD04                              12             0.7 RES                        ;
+ JD05                              15             0.8 RES                        ;
+ JD06                               8             0.6 RES                        ;
+ JD07                              11             0.7 RES                        ;
+ JD08                               6             0.6 RES                        ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ R1                                35                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ T1                                78               4             0.5               8              18               0                                             ;
+ T2                                74             4.5             0.5               8              14               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ PA01                 JA01                 JA02                             400             400            94.2               0                 Open   ;
+ PA02                 JA02                 JA03                             400             350            99.9               0                 Open   ;
+ PA03                 JA02                 JA04                             400             250             120               0                 Open   ;
+ PA04                 JA02                 JA05                             400             250            97.5               0                 Open   ;
+ PA05                 JA04                 JA06                             400             200             135               0                 Open   ;
+ PA06                 JA03                 JA06                             400             250            95.7               0                 Open   ;
+ PA07                 JA04                 T1                               350             300            95.7               0                 Open   ;
+ PAB1                 JA06                 JB04                             450             250             120               0                 Open   ;
+ PAB2                 JA03                 JB01                             450             300             120               0                 Open   ;
+ PAC1                 JA05                 T2                               450             250             120               0                 Open   ;
+ PAC2                 T2                   JC04                             400             250             135               0                 Open   ;
+ PAC3                 JA03                 JC01                             450             250           118.5               0                 Open   ;
+ PB01                 JB01                 JB02                             400             200            80.6               0                 Open   ;
+ PB02                 JB02                 JB03                             400             150            99.2               0                 Open   ;
+ PB03                 JB04                 JB05                             400             200            99.8               0                 Open   ;
+ PB04                 JB05                 JB06                             400             150            84.8               0                 Open   ;
+ PB05                 JB07                 JB08                             400             150           105.2               0                 Open   ;
+ PB06                 JB08                 JB09                             400             150            82.4               0                 Open   ;
+ PB07                 JB10                 JB11                             400             150           100.1               0                 Open   ;
+ PB08                 JB11                 JB12                             400             100              83               0                 Open   ;
+ PB09                 JB01                 JB04                             350             200            86.9               0                 Open   ;
+ PB10                 JB04                 JB07                             350             200             135               0                 Open   ;
+ PB11                 JB07                 JB10                             350             150           133.2               0                 Open   ;
+ PB12                 JB02                 JB05                             350             150           117.3               0                 Open   ;
+ PB13                 JB05                 JB08                             350             150           102.2               0                 Open   ;
+ PB14                 JB08                 JB11                             350             150           118.2               0                 Open   ;
+ PB15                 JB03                 JB06                             350             150            82.7               0                 Open   ;
+ PB16                 JB06                 JB09                             350             150            85.1               0                 Open   ;
+ PB17                 JB09                 JB12                             350             100            80.3               0                 Open   ;
+ PB18                 JB09                 JB13                             400             100            85.1               0                 Open   ;
+ PB19                 JB10                 JB14                             400             100           101.3               0                 Open   ;
+ PB20                 JA06                 JB14                             900             150            84.2               0                 Open   ;
+ PC01                 JC01                 JC02                             400             250           103.2               0                 Open   ;
+ PC02                 JC02                 JC03                             400             200            99.3               0                 Open   ;
+ PC03                 JC04                 JC05                             400             250           117.3               0                 Open   ;
+ PC04                 JC05                 JC06                             400             200           118.2               0                 Open   ;
+ PC05                 JC07                 JC08                             400             150             114               0                 Open   ;
+ PC06                 JC08                 JC09                             400             150             120               0                 Open   ;
+ PC07                 JC01                 JC04                             350             200             120               0                 Open   ;
+ PC08                 JC04                 JC07                             350             200            94.2               0                 Open   ;
+ PC09                 JC02                 JC05                             350             200             120               0                 Open   ;
+ PC10                 JC05                 JC08                             350             150             117               0                 Open   ;
+ PC11                 JC03                 JC06                             350             200            80.9               0                 Open   ;
+ PC12                 JC06                 JC09                             350             150             135               0                 Open   ;
+ PC13                 JC10                 JC07                             400             150            81.5               0                 Open   ;
+ PC14                 JA05                 JC10                             650             150            97.5               0                 Open   ;
+ PD01                 JD01                 JD02                             400             200           134.7               0                 Open   ;
+ PD02                 JD02                 JD03                             400             150             135               0                 Open   ;
+ PD03                 JD02                 JD04                             350             100           101.6               0                 Open   ;
+ PD04                 JD02                 JD05                             350             150             120               0                 Open   ;
+ PD05                 JD03                 JD06                             350             100            99.8               0                 Open   ;
+ PD06                 JD05                 JD07                             400             100           115.2               0                 Open   ;
+ PD07                 JD03                 JD08                             400             100             132               0                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+ PU1                  R1                   JA01                 HEAD     PCURVE                 ;
+ PU2                  R1                   JA01                 HEAD     PCURVE                 ;
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+ V-D1                 JC06                 JD01                             200 PRV               32               0   ;
+ V-BC                 JB03                 JC03                             150 TCV              0.5               0   ;
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+
+[STATUS]
+;ID        Setting   
+PU2        Closed    
+
+[PATTERNS]
+;ID        Multipliers
+
+RES 0.550000 0.450000 0.400000 0.400000 0.500000 0.800000
+RES 1.350000 1.650000 1.450000 1.100000 0.950000 0.950000
+RES 1.050000 1.000000 0.900000 0.900000 1.000000 1.250000
+RES 1.550000 1.600000 1.350000 1.050000 0.800000 0.650000
+
+COM 0.350000 0.300000 0.300000 0.300000 0.350000 0.550000
+COM 0.900000 1.300000 1.550000 1.600000 1.600000 1.550000
+COM 1.450000 1.500000 1.550000 1.500000 1.400000 1.250000
+COM 1.050000 0.850000 0.700000 0.550000 0.450000 0.400000
+
+PU2SCHED 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+PU2SCHED 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000
+PU2SCHED 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000
+PU2SCHED 1.000000 1.000000 1.000000 1.000000 0.000000 0.000000
+
+[CURVES]
+;ID         X-Value      Y-Value     
+;PUMP: PCURVE
+ PCURVE         0.000000    62.000000   ;
+ PCURVE        25.000000    52.000000   ;
+ PCURVE        45.000000    35.000000   ;
+
+
+[CONTROLS]
+Pump PU2 Open AT TIME 5
+Pump PU2 Closed AT TIME 22
+Pump PU2 Open AT TIME 29
+Pump PU2 Closed AT TIME 46
+Pump PU2 Open AT TIME 53
+Pump PU2 Closed AT TIME 70
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK 0.0000    
+ GLOBAL WALL 0.0000    
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             48:00:00
+HYDRAULIC TIMESTEP   00:30:00
+QUALITY TIMESTEP     00:06:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      00:30:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                LPS                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+EMITTER EXPONENT     0.5
+QUALITY              NONE                
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+JA01              200.000000000       1500.000000000
+JA02              600.000000000       1500.000000000
+JA03             1000.000000000       1500.000000000
+JA04              600.000000000       1900.000000000
+JA05              600.000000000       1100.000000000
+JA06             1000.000000000       1900.000000000
+JB01             1400.000000000       1700.000000000
+JB02             1800.000000000       1700.000000000
+JB03             2200.000000000       1700.000000000
+JB04             1400.000000000       2050.000000000
+JB05             1800.000000000       2050.000000000
+JB06             2200.000000000       2050.000000000
+JB07             1400.000000000       2400.000000000
+JB08             1800.000000000       2400.000000000
+JB09             2200.000000000       2400.000000000
+JB10             1400.000000000       2750.000000000
+JB11             1800.000000000       2750.000000000
+JB12             2200.000000000       2750.000000000
+JB13             2600.000000000       2400.000000000
+JB14             1000.000000000       2750.000000000
+JC01             1400.000000000       1300.000000000
+JC02             1800.000000000       1300.000000000
+JC03             2200.000000000       1300.000000000
+JC04             1400.000000000        950.000000000
+JC05             1800.000000000        950.000000000
+JC06             2200.000000000        950.000000000
+JC07             1400.000000000        600.000000000
+JC08             1800.000000000        600.000000000
+JC09             2200.000000000        600.000000000
+JC10             1000.000000000        600.000000000
+JD01             2600.000000000        950.000000000
+JD02             3000.000000000        950.000000000
+JD03             3400.000000000        950.000000000
+JD04             3000.000000000        600.000000000
+JD05             3000.000000000       1300.000000000
+JD06             3400.000000000        600.000000000
+JD07             3400.000000000       1300.000000000
+JD08             3800.000000000        950.000000000
+R1                  0.000000000       1500.000000000
+T1                600.000000000       2250.000000000
+T2               1000.000000000        950.000000000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]
