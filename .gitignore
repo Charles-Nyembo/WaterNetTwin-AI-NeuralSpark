@@ -1,6 +1,10 @@
 __pycache__/
 *.pyc
 .venv/
+.venv313/
+*.db
+*.db-shm
+*.db-wal
 node_modules/
 frontend/dist/
 .env

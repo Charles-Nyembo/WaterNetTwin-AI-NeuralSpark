@@ -11,6 +11,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 from backend.app.database.session import Base
 
 J = JSON().with_variant(JSONB(), "postgresql")
+# SQLite only auto-generates integer primary keys when the declared type is
+# exactly INTEGER (BigInteger remains suitable for PostgreSQL).
+AutoId = BigInteger().with_variant(Integer(), "sqlite")
 TS = DateTime(timezone=True)
 
 
@@ -107,7 +110,7 @@ class SimulationRun(Base):
 
 class SensorReading(Base):
     __tablename__ = "sensor_readings"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(AutoId, primary_key=True)
     run_id: Mapped[int] = mapped_column(ForeignKey("simulation_runs.id", ondelete="CASCADE"))
     scenario_id: Mapped[int] = mapped_column(ForeignKey("simulation_scenarios.id"))
     sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"))
@@ -209,7 +212,7 @@ class OperatorFeedback(Base):
 class TwinEvent(Base):
     """Journal d'événements du jumeau : chaque mise à jour est traçable et rejouable."""
     __tablename__ = "twin_events"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(AutoId, primary_key=True)
     twin_time: Mapped[datetime] = mapped_column(TS)
     created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     event_type: Mapped[str] = mapped_column(String(40))

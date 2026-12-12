@@ -135,7 +135,15 @@ def validate_readings(readings: list[dict], window_start: datetime | None = None
     status = pd.Series("ok", index=df.index)
     status[df["ts"].isna()] = "invalid_timestamp"
     if window_start is not None:
-        status[(df["ts"] < pd.Timestamp(window_start)) | (df["ts"] > pd.Timestamp(window_end))] = "invalid_timestamp"
+        # SQLite may return timezone-naive datetimes even for DateTime(timezone=True).
+        # Sensor timestamps are UTC, so interpret those persisted bounds as UTC too.
+        start = pd.Timestamp(window_start)
+        end = pd.Timestamp(window_end)
+        if start.tzinfo is None:
+            start = start.tz_localize("UTC")
+        if end.tzinfo is None:
+            end = end.tz_localize("UTC")
+        status[(df["ts"] < start) | (df["ts"] > end)] = "invalid_timestamp"
     exp = df["measurement_type"].map(EXPECTED_UNITS)
     status[(df["unit"] != exp) & (status == "ok")] = "invalid_unit"
     status[df["value"].isna() & (status == "ok")] = "missing"

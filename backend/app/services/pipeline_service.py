@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 import threading
 import traceback
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import numpy as np
 from sqlalchemy import func, insert, select
@@ -113,11 +113,11 @@ def _pipeline(db: Session, run: SimulationRun, verify_intervention_id: int | Non
     imputed_mask = clean.notna()
     rows = []
     for r in readings:
-        rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": r["sensor_id"], "ts": r["timestamp"],
+        rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": r["sensor_id"], "ts": datetime.fromisoformat(r["timestamp"]),
                      "measurement_type": r["measurement_type"], "value": r["value"], "unit": r["unit"],
                      "quality_status": r["quality_status"], "origin": "perturbed"})
     for r in truth_rows:
-        rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": r["sensor_id"], "ts": r["timestamp"],
+        rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": r["sensor_id"], "ts": datetime.fromisoformat(r["timestamp"]),
                      "measurement_type": r["measurement_type"], "value": r["value"], "unit": r["unit"],
                      "quality_status": "ok", "origin": "simulator"})
     # valeurs reconstruites (imputées) : origine "synthetic"
@@ -127,7 +127,7 @@ def _pipeline(db: Session, run: SimulationRun, verify_intervention_id: int | Non
         t = idx_by_iso.get(ts)
         if t is not None and not np.isnan(clean.loc[t, sid]):
             s = next(x for x in SENSORS if x.sensor_id == sid)
-            rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": sid, "ts": ts,
+            rows.append({"run_id": run.id, "scenario_id": scen.id, "sensor_id": sid, "ts": datetime.fromisoformat(ts),
                          "measurement_type": s.measurement_type, "value": float(clean.loc[t, sid]),
                          "unit": s.unit, "quality_status": "imputed", "origin": "synthetic"})
     db.execute(insert(SensorReading), rows)
